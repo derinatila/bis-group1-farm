@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Farm – Liquidity (Uniswap v2 Router)</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>💧 Liquidity management</h1>
+    <p>Create or remove TOKEN / <span class="grp">GROUP</span> liquidity through the official Uniswap v2 Router on Sepolia</p>
+    <nav><a href="./index.html">Staking</a> · <a href="./liquidity.html">Liquidity management</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Wallet</h2>
+      <button id="connectBtn">Connect MetaMask</button>
+      <p>Wallet / network: <span id="wallet" class="mono">not connected</span></p>
+      <label>Pair <select id="poolSel"></select></label>
+    </section>
+
+    <section class="card">
+      <h2>Pair information</h2>
+      <p>Personal token: <span id="tokInfo" class="mono">–</span></p>
+      <p>Pair (LP) address from factory: <a id="pairAddr" class="mono" target="_blank" rel="noopener">–</a></p>
+      <p>Reserves: <span id="reserves">–</span></p>
+      <p>Price: <span id="price">–</span></p>
+      <p>Your LP balance: <span id="lpBal">–</span> of total <span id="lpTotal">–</span></p>
+      <p>Your wallet: <span id="tokBal">–</span> · <span id="grpBal">–</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Add liquidity (creates the pair if it does not exist)</h2>
+      <label>Personal token amount <input id="amtTok" type="text" inputmode="decimal" value="100000"></label>
+      <label><span class="grp">GROUP</span> amount <input id="amtGrp" type="text" inputmode="decimal" value="100000"></label>
+      <div class="row">
+        <button id="apprTok">1. Approve token</button>
+        <button id="apprGrp">2. Approve GROUP</button>
+        <button id="addBtn">3. Add liquidity</button>
+      </div>
+      <p class="hint">Starting price = GROUP amount ÷ token amount. On a new pair the exact amounts are deposited. Minimum amounts are set to 0 because this is a test network.</p>
+    </section>
+
+    <section class="card">
+      <h2>Remove liquidity</h2>
+      <label>LP amount <input id="amtLp" type="text" inputmode="decimal" placeholder="0.0"></label>
+      <div class="row">
+        <button id="apprLp">1. Approve LP</button>
+        <button id="removeBtn">2. Remove liquidity</button>
+      </div>
+      <p class="hint">Staked LP must first be withdrawn on the staking page.</p>
+    </section>
+
+    <section class="card">
+      <h2>Transaction status</h2>
+      <p id="txStatus">No transaction yet.</p>
+      <ul id="txLog"></ul>
+    </section>
+  </main>
+  <footer>Router 0xeE567Fe1712Faf6149d80dA1E6934E354124CfE3 · Factory 0xF62c03E08ada871A0bEb309762E260a7a6a880E6 (Uniswap v2, Sepolia)</footer>
+  <script src="./config.js"></script>
+  <script src="./liquidity.js"></script>
+</body>
+</html>
