@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Farm – LP staking</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌾 Group Farm</h1>
+    <p>Stake Uniswap v2 LP tokens, earn <span class="grp">GROUP</span> rewards · Ethereum Sepolia testnet</p>
+    <nav><a href="./index.html">Staking</a> · <a href="./liquidity.html">Liquidity management</a></nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Wallet</h2>
+      <button id="connectBtn">Connect MetaMask</button>
+      <p>Wallet / network: <span id="wallet" class="mono">not connected</span></p>
+      <p><span class="grp">GROUP</span> balance: <b id="grpBal">–</b></p>
+    </section>
+
+    <section class="card">
+      <h2>Campaign</h2>
+      <div class="grid4">
+        <div><span class="label">Status</span><span id="cStatus">–</span></div>
+        <div><span class="label">Start</span><span id="cStart">–</span></div>
+        <div><span class="label">End</span><span id="cEnd">–</span></div>
+        <div><span class="label">Time left</span><span id="cLeft">–</span></div>
+      </div>
+      <p>Fund: <span id="cFund">–</span> · budget per pool: <span id="cBudget">–</span> · already claimed: <span id="cClaimed">–</span></p>
+      <p class="big">Your total available reward: <b id="totalEarned">–</b></p>
+      <button id="claimAllBtn">Claim all</button>
+      <button id="startBtn" class="secondary hidden">Start session (owner)</button>
+    </section>
+
+    <section id="poolCards" class="pools"></section>
+
+    <section class="card">
+      <h2>Transaction status</h2>
+      <p id="txStatus">No transaction yet.</p>
+      <ul id="txLog"></ul>
+    </section>
+
+    <section class="card hint">
+      <p>Rewards accrue only between start and end, by your share of staked LP and your staking time. Withdraw returns LP tokens; to get both pool coins back, remove liquidity on the <a href="./liquidity.html">liquidity page</a>.</p>
+      <p>Test tokens only. Rewards in test tokens are not real profit. Never paste a private key or recovery phrase anywhere.</p>
+    </section>
+  </main>
+
+  <template id="poolTpl">
+    <article class="card pool">
+      <h3 class="pName"></h3>
+      <p>LP: <a class="pLp mono" target="_blank" rel="noopener"></a></p>
+      <table>
+        <tr><td>LP in wallet</td><td class="pWallet">–</td></tr>
+        <tr><td>Your stake</td><td class="pStake">–</td></tr>
+        <tr><td>Total staked</td><td class="pTotal">–</td></tr>
+        <tr><td>Earned <span class="grp">GROUP</span></td><td class="pEarned">–</td></tr>
+      </table>
+      <label>Amount (LP) <input class="pAmount" type="text" inputmode="decimal" placeholder="0.0"></label>
+      <div class="row">
+        <button class="pMax secondary">Max</button>
+        <button class="pApprove">Approve</button>
+        <button class="pStakeBtn">Stake</button>
+        <button class="pWithdraw">Withdraw</button>
+        <button class="pClaim">Claim</button>
+      </div>
+      <a href="./liquidity.html" class="small">Manage liquidity for this pair →</a>
+    </article>
+  </template>
+
+  <footer>BIS · Group token and LP staking · Sepolia</footer>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
